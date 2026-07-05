@@ -6,6 +6,12 @@ El diseño del frontend mantiene una estética oscura premium, responsiva y con 
 
 ---
 
+## 🔗 Repositorio GitHub y Autor
+* **URL del Repositorio**: [https://github.com/birchmeiershaw-boop/Modulo8-](https://github.com/birchmeiershaw-boop/Modulo8-)
+* **Autor/a**: birchmeiershaw-boop (birchmeier.shaw@gmail.com)
+
+---
+
 ## 🛠️ Características Técnicas del Sistema
 
 ### 1. Autenticación y Control de Acceso por Roles
