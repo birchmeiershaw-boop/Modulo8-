@@ -1,0 +1,164 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}E-Commerce Hub{% endblock %}</title>
+    <!-- Google Fonts: Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+    {% block extra_head %}{% endblock %}
+</head>
+<body>
+    <!-- Navbar -->
+    <header class="navbar-header">
+        <div class="navbar-container">
+            <a href="{% url 'home' %}" class="logo">
+                <i class="fa-solid fa-layer-group logo-icon"></i>
+                <span>AntiGravity<span class="logo-accent">Auth</span></span>
+            </a>
+            
+            <button class="nav-toggle" id="navToggle" aria-label="Abrir menú">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <nav class="nav-menu" id="navMenu">
+                <ul class="nav-list">
+                    <li>
+                        <a href="{% url 'home' %}" class="nav-link {% if request.resolver_match.url_name == 'home' %}active{% endif %}">
+                            <i class="fa-solid fa-house"></i> Inicio
+                        </a>
+                    </li>
+                    {% if user.is_authenticated %}
+                        <li>
+                            <a href="{% url 'dashboard' %}" class="nav-link {% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}">
+                                <i class="fa-solid fa-chart-line"></i> Panel
+                            </a>
+                        </li>
+                        <li>
+                            <a href="{% url 'customer_catalog' %}" class="nav-link {% if request.resolver_match.url_name == 'customer_catalog' or request.resolver_match.url_name == 'product_detail' %}active{% endif %}">
+                                <i class="fa-solid fa-store"></i> Catálogo
+                            </a>
+                        </li>
+                        <li>
+                            <a href="{% url 'cart_detail' %}" class="nav-link {% if request.resolver_match.url_name == 'cart_detail' %}active{% endif %}" style="display: inline-flex; align-items: center; gap: 0.35rem;">
+                                <i class="fa-solid fa-cart-shopping"></i> Carrito
+                                <span class="cart-badge" style="background: var(--gradient-primary); color: white; padding: 0.1rem 0.4rem; font-size: 0.75rem; border-radius: 10px; font-weight: bold; border: 1px solid rgba(255,255,255,0.15); display: inline-block; line-height: 1.2;">
+                                    {{ cart|length }}
+                                </span>
+                            </a>
+                        </li>
+                        {% if user.is_staff %}
+                            <li>
+                                <a href="{% url 'product_list' %}" class="nav-link {% if request.resolver_match.url_name == 'product_list' or 'product_' in request.resolver_match.url_name and request.resolver_match.url_name != 'product_detail' %}active{% endif %}">
+                                    <i class="fa-solid fa-boxes-stacked"></i> Gestión
+                                </a>
+                            </li>
+                        {% endif %}
+                        <li class="user-badge">
+                            <span class="user-greeting">
+                                <i class="fa-solid fa-user-circle"></i> Hola, <strong class="username-highlight">{{ user.username }}</strong>
+                            </span>
+                        </li>
+                        <li>
+                            <a href="{% url 'logout' %}" class="btn-nav btn-logout">
+                                <i class="fa-solid fa-right-from-bracket"></i> Salir
+                            </a>
+                        </li>
+                    {% else %}
+                        <li>
+                            <a href="{% url 'login' %}" class="nav-link {% if request.resolver_match.url_name == 'login' %}active{% endif %}">
+                                <i class="fa-solid fa-right-to-bracket"></i> Iniciar Sesión
+                            </a>
+                        </li>
+                        <li>
+                            <a href="{% url 'register' %}" class="btn-nav btn-signup">
+                                <i class="fa-solid fa-user-plus"></i> Registrarse
+                            </a>
+                        </li>
+                    {% endif %}
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Message Alerts -->
+    {% if messages %}
+        <div class="messages-container">
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }} slide-in">
+                    <div class="alert-icon">
+                        {% if message.tags == 'success' %}
+                            <i class="fa-solid fa-circle-check"></i>
+                        {% elif message.tags == 'error' %}
+                            <i class="fa-solid fa-circle-xmark"></i>
+                        {% elif message.tags == 'info' %}
+                            <i class="fa-solid fa-circle-info"></i>
+                        {% else %}
+                            <i class="fa-solid fa-bell"></i>
+                        {% endif %}
+                    </div>
+                    <div class="alert-content">
+                        {{ message }}
+                    </div>
+                    <button class="alert-close" onclick="this.parentElement.style.display='none';">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="footer-container">
+            <p>&copy; 2026 AntiGravity Auth Inc. Todos los derechos reservados.</p>
+            <div class="footer-links">
+                <a href="#"><i class="fa-brands fa-github"></i></a>
+                <a href="#"><i class="fa-brands fa-linkedin"></i></a>
+                <a href="#"><i class="fa-solid fa-shield-halved"></i> Seguridad</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Basic Navigation Script for Mobile -->
+    <script>
+        const navToggle = document.getElementById('navToggle');
+        const navMenu = document.getElementById('navMenu');
+        if (navToggle && navMenu) {
+            navToggle.addEventListener('click', () => {
+                navMenu.classList.toggle('active');
+                const icon = navToggle.querySelector('i');
+                if (navMenu.classList.contains('active')) {
+                    icon.classList.remove('fa-bars');
+                    icon.classList.add('fa-xmark');
+                } else {
+                    icon.classList.remove('fa-xmark');
+                    icon.classList.add('fa-bars');
+                }
+            });
+        }
+
+        // Auto-dismiss alerts after 5 seconds
+        setTimeout(() => {
+            const alerts = document.querySelectorAll('.alert');
+            alerts.forEach(alert => {
+                alert.style.opacity = '0';
+                alert.style.transform = 'translateY(-10px)';
+                setTimeout(() => alert.remove(), 500);
+            });
+        }, 5000);
+    </script>
+</body>
+</html>

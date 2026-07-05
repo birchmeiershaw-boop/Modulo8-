@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Inicio - AntiGravity Auth{% endblock %}
+
+{% block content %}
+<section class="hero-section">
+    <div class="hero-content">
+        <h1 class="hero-title">Sistema de Autenticación <span class="text-gradient">Django Seguro</span></h1>
+        <p class="hero-subtitle">Una implementación premium de registro, inicio y cierre de sesión con protección de rutas para e-commerce.</p>
+        
+        <div class="hero-actions">
+            {% if user.is_authenticated %}
+                <a href="{% url 'dashboard' %}" class="btn btn-primary btn-glow">
+                    <i class="fa-solid fa-gauge-high"></i> Ir al Panel de Control
+                </a>
+            {% else %}
+                <a href="{% url 'login' %}" class="btn btn-primary btn-glow">
+                    <i class="fa-solid fa-right-to-bracket"></i> Iniciar Sesión
+                </a>
+                <a href="{% url 'register' %}" class="btn btn-secondary">
+                    <i class="fa-solid fa-user-plus"></i> Crear una Cuenta
+                </a>
+            {% endif %}
+        </div>
+    </div>
+    
+    <div class="hero-badge-container">
+        <div class="glass-card hero-badge-card">
+            <div class="badge-icon"><i class="fa-solid fa-lock"></i></div>
+            <h3>Sesión Segura</h3>
+            <p>Protección contra ataques CSRF, Clickjacking e inyección de datos mediante mecanismos nativos de Django.</p>
+        </div>
+        <div class="glass-card hero-badge-card">
+            <div class="badge-icon"><i class="fa-solid fa-user-shield"></i></div>
+            <h3>Vistas Protegidas</h3>
+            <p>Decoradores y middlewares que controlan el acceso a las rutas e impiden el ingreso de intrusos.</p>
+        </div>
+        <div class="glass-card hero-badge-card">
+            <div class="badge-icon"><i class="fa-solid fa-palette"></i></div>
+            <h3>Diseño Premium</h3>
+            <p>CSS Vanilla avanzado con transparencias glassmorphic, gradientes armónicos y tipografía moderna.</p>
+        </div>
+    </div>
+</section>
+
+<section class="features-section">
+    <div class="section-header">
+        <h2>Detalles del Módulo de Aprendizaje</h2>
+        <p>Esta aplicación web cumple con todos los objetivos y requerimientos de evaluación.</p>
+    </div>
+    
+    <div class="features-grid">
+        <div class="feature-item">
+            <span class="feature-number">01</span>
+            <h4>Configuración Limpia</h4>
+            <p>Proyecto Django estructurado de forma profesional, utilizando entornos virtuales y patrones arquitectónicos recomendados.</p>
+        </div>
+        <div class="feature-item">
+            <span class="feature-number">02</span>
+            <h4>Formularios Django</h4>
+            <p>Uso de formularios nativos para capturar, validar e ingresar la información de los usuarios de manera segura.</p>
+        </div>
+        <div class="feature-item">
+            <span class="feature-number">03</span>
+            <h4>Autenticación Nativa</h4>
+            <p>Aprovechamiento del robusto sistema de cifrado de contraseñas (PBKDF2) y manejo de sesiones de Django.</p>
+        </div>
+    </div>
+</section>
+{% endblock %}

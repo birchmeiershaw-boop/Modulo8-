@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Iniciar Sesión - AntiGravity Auth{% endblock %}
+
+{% block content %}
+<div class="form-wrapper">
+    <div class="glass-card form-card slide-in">
+        <div class="form-header">
+            <div class="form-icon-circle">
+                <i class="fa-solid fa-lock-open"></i>
+            </div>
+            <h2>Iniciar Sesión</h2>
+            <p>Accede a tu cuenta de e-commerce y visualiza el panel protegido.</p>
+        </div>
+
+        <form method="post" class="auth-form" novalidate>
+            {% csrf_token %}
+            
+            {% if form.non_field_errors %}
+                <div class="form-errors">
+                    {% for error in form.non_field_errors %}
+                        <p class="error-msg"><i class="fa-solid fa-circle-exclamation"></i> {{ error }}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            {% for field in form %}
+                <div class="form-group">
+                    <label for="{{ field.id_for_label }}" class="form-label">
+                        {% if field.name == 'username' %}
+                            <i class="fa-solid fa-user"></i>
+                        {% else %}
+                            <i class="fa-solid fa-key"></i>
+                        {% endif %}
+                        {{ field.label }}
+                    </label>
+                    <div class="input-wrapper">
+                        {{ field }}
+                    </div>
+                    {% if field.help_text %}
+                        <small class="form-help-text">{{ field.help_text }}</small>
+                    {% endif %}
+                    {% if field.errors %}
+                        <div class="field-errors">
+                            {% for error in field.errors %}
+                                <span class="error-msg"><i class="fa-solid fa-circle-exclamation"></i> {{ error }}</span>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+                </div>
+            {% endfor %}
+
+            <button type="submit" class="btn btn-primary btn-block btn-glow btn-submit">
+                <i class="fa-solid fa-right-to-bracket"></i> Ingresar al Sistema
+            </button>
+        </form>
+
+        <div class="form-footer">
+            <p>¿No tienes una cuenta aún? <a href="{% url 'register' %}" class="form-link">Regístrate aquí</a></p>
+            <p class="back-home"><a href="{% url 'home' %}"><i class="fa-solid fa-arrow-left"></i> Volver al Inicio</a></p>
+        </div>
+    </div>
+</div>
+{% endblock %}

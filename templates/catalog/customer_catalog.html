@@ -1,0 +1,134 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Catálogo de Productos | E-Commerce{% endblock %}
+
+{% block content %}
+<div class="container slide-in">
+    <!-- Header Area -->
+    <div class="dashboard-header" style="margin-bottom: 2rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+        <div>
+            <h1 class="glow-text" style="font-size: 2.2rem; font-weight: 800; background: var(--gradient-primary); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">
+                Catálogo de Productos
+            </h1>
+            <p style="color: var(--text-secondary); margin-top: 0.25rem;">
+                Explora nuestra selección exclusiva de periféricos y componentes de alta calidad.
+            </p>
+        </div>
+    </div>
+
+    <!-- Filter & Search Bar Card -->
+    <div class="card-glass" style="padding: 1.5rem; margin-bottom: 2.5rem; border-radius: var(--radius-md); border: 1px solid var(--border-color); background: var(--bg-card); backdrop-filter: blur(12px);">
+        <form method="GET" action="{% url 'customer_catalog' %}" style="display: flex; gap: 1rem; flex-wrap: wrap; align-items: flex-end;">
+            <!-- Search Keyword -->
+            <div style="flex: 2; min-width: 250px; display: flex; flex-direction: column; gap: 0.5rem;">
+                <label for="search-input" style="font-size: 0.85rem; font-weight: 600; color: var(--text-secondary);">Buscar Producto</label>
+                <div style="position: relative; display: flex; align-items: center;">
+                    <i class="fa-solid fa-magnifying-glass" style="position: absolute; left: 1rem; color: var(--text-muted); pointer-events: none;"></i>
+                    <input type="text" id="search-input" name="q" value="{{ query }}" placeholder="Ej: Teclado Mecánico..." style="width: 100%; padding: 0.75rem 1rem 0.75rem 2.5rem; background: rgba(9, 13, 22, 0.6); border: 1px solid var(--border-color); border-radius: var(--radius-sm); color: var(--text-primary); outline: none; transition: var(--transition-smooth);" onfocus="this.style.borderColor='var(--accent-cyan)'; this.style.boxShadow='0 0 10px rgba(6, 182, 212, 0.2)';" onblur="this.style.borderColor='var(--border-color)'; this.style.boxShadow='none';">
+                </div>
+            </div>
+
+            <!-- Category Filter -->
+            <div style="flex: 1; min-width: 180px; display: flex; flex-direction: column; gap: 0.5rem;">
+                <label for="category-select" style="font-size: 0.85rem; font-weight: 600; color: var(--text-secondary);">Categoría</label>
+                <select id="category-select" name="category" style="width: 100%; padding: 0.75rem 1rem; background: rgba(9, 13, 22, 0.6); border: 1px solid var(--border-color); border-radius: var(--radius-sm); color: var(--text-primary); outline: none; transition: var(--transition-smooth); cursor: pointer;" onfocus="this.style.borderColor='var(--accent-cyan)';" onblur="this.style.borderColor='var(--border-color)';">
+                    <option value="">Todas las categorías</option>
+                    {% for category in categories %}
+                        <option value="{{ category.id }}" {% if selected_category == category.id|stringformat:"s" %}selected{% endif %}>{{ category.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <!-- Action Buttons -->
+            <div style="display: flex; gap: 0.5rem;">
+                <button type="submit" class="btn-nav btn-signup" style="padding: 0.75rem 1.5rem; height: 43px; border-radius: var(--radius-sm); border: none; font-weight: 600; background: var(--gradient-primary); color: white; cursor: pointer; display: inline-flex; align-items: center; gap: 0.5rem;">
+                    <i class="fa-solid fa-filter"></i> Filtrar
+                </button>
+                {% if query or selected_category %}
+                    <a href="{% url 'customer_catalog' %}" class="btn-nav btn-logout" style="padding: 0.75rem 1.2rem; height: 43px; border-radius: var(--radius-sm); display: inline-flex; align-items: center; justify-content: center; background: rgba(239, 71, 111, 0.15); border: 1px solid var(--accent-danger); color: var(--accent-danger);">
+                        <i class="fa-solid fa-xmark"></i> Limpiar
+                    </a>
+                {% endif %}
+            </div>
+        </form>
+    </div>
+
+    <!-- Product Grid -->
+    {% if products %}
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 2rem; margin-bottom: 3rem;">
+            {% for product in products %}
+                <div class="card-glass" style="border-radius: var(--radius-md); border: 1px solid var(--border-color); background: var(--bg-card); backdrop-filter: blur(12px); overflow: hidden; display: flex; flex-direction: column; height: 100%; transition: var(--transition-smooth); position: relative;" onmouseover="this.style.transform='translateY(-5px)'; this.style.borderColor='rgba(6, 182, 212, 0.4)'; this.style.boxShadow='0 10px 25px rgba(6, 182, 212, 0.15)';" onmouseout="this.style.transform='none'; this.style.borderColor='var(--border-color)'; this.style.boxShadow='none';">
+                    
+                    <!-- Decorative Product Icon/Placeholder -->
+                    <div style="height: 160px; background: linear-gradient(135deg, rgba(255, 255, 255, 0.02) 0%, rgba(255, 255, 255, 0.08) 100%); display: flex; align-items: center; justify-content: center; border-bottom: 1px solid var(--border-color); position: relative;">
+                        <i class="fa-solid fa-laptop-code" style="font-size: 4rem; opacity: 0.25; background: var(--gradient-primary); -webkit-background-clip: text; -webkit-text-fill-color: transparent;"></i>
+                        <span style="position: absolute; top: 1rem; right: 1rem; padding: 0.35rem 0.8rem; font-size: 0.75rem; font-weight: 600; border-radius: 20px; background: rgba(139, 92, 246, 0.15); border: 1px solid rgba(139, 92, 246, 0.3); color: var(--accent-purple);">
+                            {{ product.category.name }}
+                        </span>
+                    </div>
+
+                    <!-- Card Body -->
+                    <div style="padding: 1.5rem; display: flex; flex-direction: column; flex-grow: 1;">
+                        <h3 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 0.5rem; color: var(--text-primary);">
+                            {{ product.name }}
+                        </h3>
+                        <p style="color: var(--text-secondary); font-size: 0.88rem; line-height: 1.5; margin-bottom: 1.5rem; flex-grow: 1; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;">
+                            {{ product.description }}
+                        </p>
+
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                            <div>
+                                <span style="font-size: 0.75rem; color: var(--text-muted); display: block; text-transform: uppercase; font-weight: 600;">Precio</span>
+                                <span style="font-size: 1.4rem; font-weight: 800; color: var(--accent-cyan);">${{ product.price }}</span>
+                            </div>
+                            <div style="text-align: right;">
+                                <span style="font-size: 0.75rem; color: var(--text-muted); display: block; text-transform: uppercase; font-weight: 600;">Stock</span>
+                                {% if product.stock == 0 %}
+                                    <span style="color: var(--accent-danger); font-weight: 700; font-size: 0.9rem;">Agotado</span>
+                                {% elif product.stock <= 5 %}
+                                    <span style="color: #f59e0b; font-weight: 700; font-size: 0.9rem;">Últimas {{ product.stock }} uds</span>
+                                {% else %}
+                                    <span style="color: var(--accent-success); font-weight: 600; font-size: 0.9rem;">{{ product.stock }} uds</span>
+                                {% endif %}
+                            </div>
+                        </div>
+
+                        <!-- Card Actions -->
+                        <div style="display: flex; gap: 0.5rem; width: 100%;">
+                            <a href="{% url 'product_detail' product.id %}" class="btn-nav btn-logout" style="flex: 1; text-align: center; padding: 0.65rem 0; border-radius: var(--radius-sm); border: 1px solid var(--border-color); font-weight: 600; font-size: 0.9rem; display: inline-flex; align-items: center; justify-content: center; gap: 0.3rem;">
+                                <i class="fa-solid fa-circle-info"></i> Detalle
+                            </a>
+                            
+                            {% if product.stock > 0 %}
+                                <form action="{% url 'cart_add' product.id %}" method="POST" style="flex: 1.5;">
+                                    {% csrf_token %}
+                                    <input type="hidden" name="quantity" value="1">
+                                    <button type="submit" class="btn-nav btn-signup" style="width: 100%; border: none; padding: 0.65rem 0; border-radius: var(--radius-sm); font-weight: 600; font-size: 0.9rem; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 0.3rem;">
+                                        <i class="fa-solid fa-cart-plus"></i> Comprar
+                                    </button>
+                                </form>
+                            {% else %}
+                                <button disabled class="btn-nav btn-logout" style="flex: 1.5; padding: 0.65rem 0; border-radius: var(--radius-sm); font-weight: 600; font-size: 0.9rem; opacity: 0.5; cursor: not-allowed; border: 1px solid rgba(255,255,255,0.05); background: rgba(255,255,255,0.02); display: inline-flex; align-items: center; justify-content: center; gap: 0.3rem; color: var(--text-muted);">
+                                    <i class="fa-solid fa-ban"></i> Sin Stock
+                                </button>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="card-glass" style="padding: 4rem 2rem; text-align: center; border-radius: var(--radius-md); border: 1px solid var(--border-color); background: var(--bg-card);">
+            <i class="fa-solid fa-store-slash" style="font-size: 3.5rem; background: var(--gradient-primary); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 1.5rem; opacity: 0.7;"></i>
+            <h3 style="font-size: 1.3rem; font-weight: 600; margin-bottom: 0.5rem;">No se encontraron productos</h3>
+            <p style="color: var(--text-secondary); max-width: 400px; margin: 0 auto 1.5rem;">
+                No hay productos disponibles que coincidan con la búsqueda. Intenta limpiar los filtros para ver la oferta completa.
+            </p>
+            <a href="{% url 'customer_catalog' %}" class="btn-nav btn-logout" style="padding: 0.75rem 1.5rem; border-radius: var(--radius-sm); display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(239, 71, 111, 0.15); border: 1px solid var(--accent-danger); color: var(--accent-danger);">
+                <i class="fa-solid fa-rotate-left"></i> Restablecer Catálogo
+            </a>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}
